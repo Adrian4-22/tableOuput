@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Simple Tables</title>
+</head>
+<body>
+  <h2>Table 1</h2>
+  <table border="1" id="table1">
+    <tr>
+      <th>Index #</th>
+      <th>Value</th>
+    </tr>
+  </table>
+
+  <h2>Table 2</h2>
+  <table border="3" id="table2">
+    <tr>
+      <th>Category</th>
+      <th>Value</th>
+    </tr>
+  </table>
+
+  <script>
+    const table1Data = [
+      ["A1",41], ["A2",18], ["A3",21], ["A4",63], ["A5",2],
+      ["A6",53], ["A7",5],  ["A8",57], ["A9",60], ["A10",93],
+      ["A11",28],["A12",3], ["A13",90],["A14",39],["A15",80],
+      ["A16",88],["A17",49],["A18",60],["A19",26],["A20",28],
+    ];
+
+    const t1 = document.getElementById("table1");
+    table1Data.forEach(row => {
+      let tr = document.createElement("tr");
+      tr.innerHTML = `<td>${row[0]}</td><td>${row[1]}</td>`;
+      t1.appendChild(tr);
+    });
+
+    const map = Object.fromEntries(table1Data);
+
+    const alpha = map["A5"] + map["A20"];       
+    const beta = Math.floor(map["A15"] / map["A7"]); 
+    const charlie = map["A13"] * map["A12"];  
+
+    const t2 = document.getElementById("table2");
+    [["Alpha",alpha],["Beta",beta],["Charlie",charlie]].forEach(row => {
+      let tr = document.createElement("tr");
+      tr.innerHTML = `<td>${row[0]}</td><td>${row[1]}</td>`;
+      t2.appendChild(tr);
+    });
+  </script>
+</body>
+</html>
